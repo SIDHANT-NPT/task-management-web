@@ -1,0 +1,79 @@
+<div class="container mt-3">
+    <div class="d-flex justify-content-between align-items-center">
+        <h1> Hi, Demo User</h1>
+        <div>
+            <button class="btn btn-success me-3" (click)="isOpen = true">New Task</button>
+            <button class="btn btn-light">Sign Out</button>
+        </div>
+    </div>
+
+      <div class="row">
+            <div *ngFor="let data of dashboardList" class="col-12 col-md-3">
+                <div class="card mb-2">
+                    <div class="card-body">
+                        <h3 class="fw-bold">{{data.count}}</h3>
+                        <small class="fs-6">{{data.name}}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <div class="card">
+        <div class="card-content">
+            <app-dashboard-table (taskEvent)="taskEvent($event)" [tableList]="tableList"></app-dashboard-table>
+        </div>
+    </div>
+</div>
+
+<div id="_model_cover" *ngIf="isOpen" (click)="close()"></div>
+<div class="_model" *ngIf="isOpen">
+    <form [formGroup]="form" (ngSubmit)="add()">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="h4">New Task</h1>
+                <!-- icon -->
+            </div>
+
+            <div class="col-12">
+                <label for="Title" [ngClass]="{'invalid after-submit': controlInvalid('title')}">Title</label>
+                <div class="form-group">
+                    <input type="text" class="form-control" formControlName="title"
+                        [ngClass]="{'invalid after-submit': controlInvalid('title')}" placeholder="Enter Name">
+                </div>
+            </div>
+            <div class="col-12">
+                <label for="Notes" [ngClass]="{'invalid after-submit': controlInvalid('notes')}">Notes</label>
+                <div class="form-group">
+                    <textarea type="text" class="form-control" formControlName="notes"
+                        [ngClass]="{'invalid after-submit': controlInvalid('notes')}"
+                        placeholder="Enter Notes"></textarea>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <label for="Priority" [ngClass]="{'invalid after-submit': controlInvalid('priority')}">Priority</label>
+                <div class="form-group">
+                    <select type="text" class="form-control" formControlName="priority"
+                        [ngClass]="{'invalid after-submit': controlInvalid('priority')}" placeholder="Select Priority">
+                        <option value="Low" selected>Low</option>
+                        <option value="Medimum">Medimum</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <label for="Due date" [ngClass]="{'invalid after-submit': controlInvalid('due_date')}">Due date</label>
+                <div class="form-group">
+                    <input type="date" class="form-control" formControlName="due_date"
+                        [ngClass]="{'invalid after-submit': controlInvalid('due_date')}" placeholder="Select Due date">
+                </div>
+            </div>
+
+            <div class="col-12 mt-3 text-end">
+                <button class="btn btn-light" type="button" (click)="close()">Cancel</button>
+                <button class="btn btn-success me-3" type="button" *ngIf="isEditTask" (click)="update()">Update Task</button>
+                <button class="btn btn-success me-3" type="submit" *ngIf="!isEditTask">Create Task</button>
+            </div>
+        </div>
+    </form>
+</div>

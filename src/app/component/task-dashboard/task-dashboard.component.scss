@@ -1,0 +1,31 @@
+
+
+
+
+._model {
+    max-height: 20rem;
+    min-height: 21rem;
+    width: 30%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    background-color: white;
+    padding: 16px;
+    padding-bottom: 0 !important;
+    border-radius: 10px;
+}
+
+
+#_model_cover {
+    cursor: pointer;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgb(0,0,0,.3);
+}
+
+

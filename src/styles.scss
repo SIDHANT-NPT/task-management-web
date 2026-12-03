@@ -1,0 +1,22 @@
+/* You can add global styles to this file, and also import other style files */
+/* You can add global styles to this file, and also import other style files */
+
+
+body {
+    background-color: #f3f6f5;
+}
+
+
+.card {
+    background-color: white;
+    border: 1px solid rgb(255, 255, 255, .2);
+     padding: 12px;
+}
+
+
+label.invalid.after-submit {
+    color: red;
+}
+input.invalid.after-submit, select.invalid.after-submit, textarea.invalid.after-submit {
+    border: 1px solid red;
+}
