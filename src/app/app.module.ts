@@ -3,16 +3,22 @@ import { BrowserModule, provideClientHydration, withEventReplay } from '@angular
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { TaskDashboardComponent } from './component/task-dashboard/task-dashboard.component';
+import { TaskDashboardComponent } from './component/task/task-dashboard/task-dashboard.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
-import { DashboardTableComponent } from './component/dashboard-table/dashboard-table.component';
+import { LoginComponent } from './component/login/login.component';
+import { PageNotFountComponent } from './component/page-not-fount/page-not-fount.component';
+import { HomeComponent } from './component/home/home.component';
+import { DashboardTableComponent } from './component/task/dashboard-table/dashboard-table.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     TaskDashboardComponent,
-    DashboardTableComponent
+    DashboardTableComponent,
+    LoginComponent,
+    PageNotFountComponent,
+    HomeComponent
   ],
   imports: [
     BrowserModule,

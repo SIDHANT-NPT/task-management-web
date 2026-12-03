@@ -1,8 +1,9 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { SessionService } from '../../service/session.service';
-import { Task } from '../../model/Task';
-import { AlertService } from '../../service/alert.service';
+
 import { FormControl, FormGroup } from '@angular/forms';
+import { Task } from '../../../model/Task';
+import { AlertService } from '../../../service/alert.service';
+import { SessionService } from '../../../service/session.service';
 
 @Component({
   selector: 'app-dashboard-table',

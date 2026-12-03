@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { SessionService } from '../../service/session.service';
+import { SessionService } from '../../../service/session.service';
 import Swal from 'sweetalert2';
-import { AlertService } from '../../service/alert.service';
-import { Task } from '../../model/Task';
+import { AlertService } from '../../../service/alert.service';
+import { Task } from '../../../model/Task';
 
 @Component({
   selector: 'app-task-dashboard',
