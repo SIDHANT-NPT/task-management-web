@@ -1,12 +1,12 @@
  <div class="row">
         <div class="col-md-2">
             <div class="side_bar">
-                <ul>
-                    <li [ngClass]="{'active': selected == 1}">Dashboard</li>
-                    <li>Doctors</li>
-                    <li>Book</li>
-                    <li>Visits</li>
-                    <li>Profile</li>
+                <ul class="p-3">
+                    <li (click)="selected = 1" [ngClass]="{'active': selected == 1}" routerLink="/helthcare">Dashboard</li>
+                    <li (click)="selected = 2" [ngClass]="{'active': selected == 2}" routerLink="doctor">Doctors</li>
+                    <li (click)="selected = 3" [ngClass]="{'active': selected == 3}" routerLink="book">Book</li>
+                    <li (click)="selected = 4" [ngClass]="{'active': selected == 4}" routerLink="visit">Visits</li>
+                    <li (click)="selected = 5" [ngClass]="{'active': selected == 5}" routerLink="profile">Profile</li>
                 </ul>
             </div>
         </div>

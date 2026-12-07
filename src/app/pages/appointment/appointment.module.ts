@@ -8,6 +8,7 @@ import { BookComponent } from './book/book.component';
 import { AppointmentsComponent } from './appointments/appointments.component';
 import { ProfileComponent } from './profile/profile.component';
 import { NavbarComponent } from './navbar/navbar.component';
+import { VisitComponent } from './visit/visit.component';
 
 
 @NgModule({
@@ -17,7 +18,8 @@ import { NavbarComponent } from './navbar/navbar.component';
     BookComponent,
     AppointmentsComponent,
     ProfileComponent,
-    NavbarComponent
+    NavbarComponent,
+    VisitComponent
   ],
   imports: [
     CommonModule,
