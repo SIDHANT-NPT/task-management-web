@@ -4,6 +4,8 @@ import { SessionService } from '../../../service/session.service';
 import Swal from 'sweetalert2';
 import { AlertService } from '../../../service/alert.service';
 import { Task } from '../../../model/Task';
+import { User } from '../../../model/User';
+import { DataService } from '../../../service/data.service';
 
 @Component({
   selector: 'app-task-dashboard',
@@ -19,14 +21,21 @@ export class TaskDashboardComponent implements OnInit {
   isEditTask: boolean = false;
   tableList: Task[] = [];
   _id!: string;
-  dashboardList: {count: number, name: string}[] = []
+  dashboardList: {count: number, name: string}[] = [];
+  user!: User;
 
 
   constructor(
     private sessionService: SessionService,
     private alertService: AlertService,
+    private dataService: DataService,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) {
+    this.dataService.getSharedData().subscribe(user => {
+      console.log(user);
+      
+      this.user = user});
+  }
 
   ngOnInit(): void {
     this.form = new FormGroup({

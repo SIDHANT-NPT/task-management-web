@@ -1,13 +1,20 @@
 <div class="login">
     <div class="card">
         <div class="card-body">
-            <h5>TaskBoard</h5>
-            <p class="my-3">Sign in to manage your tasks.</p>
-            <form [formGroup]="form" (ngSubmit)="submit()">
+            <h5>System</h5>
+            <p class="my-3">Sign <small [innerText]="!signUpFormShow ? 'In' : 'Up'"></small> to manage your System.</p>
+            <form [formGroup]="form" (ngSubmit)="signInAndUpUser(1)">
+                <div class="form-group" *ngIf="form.get('user_name')">
+                    <label [ngClass]="{'invalid after-submit': controlInvalid('user_name')}" for="">Name</label>
+                    <input type="text" class="form-control" placeholder="Enter Name"
+                    [ngClass]="{'invalid after-submit': controlInvalid('user_name')}"  formControlName="user_name"
+                    >
+                </div>
+
                 <div class="form-group">
-                    <label   [ngClass]="{'invalid after-submit': controlInvalid('email')}" for="">Email</label>
+                    <label   [ngClass]="{'invalid after-submit': controlInvalid('user_email')}" for="">Email</label>
                     <input type="email" class="form-control" placeholder="Enter Email"
-                        [ngClass]="{'invalid after-submit': controlInvalid('email')}" formControlName="email">
+                        [ngClass]="{'invalid after-submit': controlInvalid('user_email')}" formControlName="user_email">
                 </div>
 
                 <div class="form-group">
@@ -17,8 +24,13 @@
                     >
                 </div>
 
-                <button type="submit" class="btn btn-success mt-3">Sign in</button>
+                <button type="submit" class="btn btn-success mt-3" *ngIf="signUpFormShow == false">Sign In</button>
+                <button type="button" class="btn btn-success mt-3" *ngIf="signUpFormShow == true"
+                    (click)="signInAndUpUser(2)"
+                >Sign Up</button>
             </form>
+
+            <p class="mt-2 text-center">Don't have an account? Please <a class="text-blue" (click)="addSignUpControls()">Sign Up.</a></p>
         </div>
     </div>
 </div>

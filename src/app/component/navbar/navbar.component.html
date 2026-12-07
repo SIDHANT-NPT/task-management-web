@@ -1,0 +1,17 @@
+
+
+<div class="navbar_">
+   <div class="main">
+     <ul class="navbar_ul p-2 mb-0">
+        <div class="d-flex gap-3">
+              <li class="navbar_ul_item" (click)="selected = 0" [ngClass]="{'active': selected == 0}" routerLink="/task">Task</li>
+              <li class="navbar_ul_item" (click)="selected = 1" [ngClass]="{'active': selected == 1}"
+              routerLink="/helthcare"
+              >Helth Care</li>
+        </div>
+        <li  class="navbar_ul_item" routerLink="/login">
+            Sign Out
+        </li>
+    </ul>
+   </div>
+</div>

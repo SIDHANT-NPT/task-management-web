@@ -1,17 +1,25 @@
 /* You can add global styles to this file, and also import other style files */
 /* You can add global styles to this file, and also import other style files */
-
+:root {
+  --primary-color: yellow;
+  --secondary-color: #0f2a43;
+  --white-color: #ffffff;
+   --border-color: #d5e1de;
+}
 
 body {
     background-color: #f3f6f5;
 }
 
+.main {
+    margin: 0 30px 0 30px!important;
+}
 
 .card {
-    background-color: white;
+    background-color: var(--white-color);
     border: 1px solid rgb(255, 255, 255, .2);
     padding: 12px;
-    border: 1px solid #d5e1de;
+    border: 1px solid var(--border-color);
     border-radius: 10px;
 }
 
@@ -22,3 +30,4 @@ label.invalid.after-submit {
 input.invalid.after-submit, select.invalid.after-submit, textarea.invalid.after-submit {
     border: 1px solid red;
 }
+

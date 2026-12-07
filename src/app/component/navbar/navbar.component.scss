@@ -1,0 +1,22 @@
+
+div.navbar_ {
+    background-color: var(--secondary-color);
+    color: white;
+    border-bottom: 1px solid var(--border-color);
+    
+    ul.navbar_ul {
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        li {
+            cursor: pointer;
+        }
+    }
+}
+
+
+.active {
+    color: yellow;
+}

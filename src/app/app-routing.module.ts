@@ -21,6 +21,10 @@ const routes: Routes = [
       {
         path: "task", 
         component: TaskDashboardComponent
+      }, 
+      {
+        path: "helthcare",
+        loadChildren: () => import('./pages/appointment/appointment.module').then(m => m.AppointmentModule)
       }
     ]
   }

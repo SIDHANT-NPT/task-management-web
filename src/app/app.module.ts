@@ -10,6 +10,8 @@ import { LoginComponent } from './component/login/login.component';
 import { PageNotFountComponent } from './component/page-not-fount/page-not-fount.component';
 import { HomeComponent } from './component/home/home.component';
 import { DashboardTableComponent } from './component/task/dashboard-table/dashboard-table.component';
+import { NavbarComponent } from './component/navbar/navbar.component';
+import { AppointmentModule } from './pages/appointment/appointment.module';
 
 @NgModule({
   declarations: [
@@ -18,7 +20,8 @@ import { DashboardTableComponent } from './component/task/dashboard-table/dashbo
     DashboardTableComponent,
     LoginComponent,
     PageNotFountComponent,
-    HomeComponent
+    HomeComponent,
+    NavbarComponent
   ],
   imports: [
     BrowserModule,
@@ -27,8 +30,11 @@ import { DashboardTableComponent } from './component/task/dashboard-table/dashbo
     FormsModule,
     ReactiveFormsModule,
 
-    HttpClientModule
+    HttpClientModule,
+
   ],
+ 
+
   providers: [
     provideClientHydration(withEventReplay())
   ],
