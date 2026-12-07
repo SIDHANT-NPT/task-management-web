@@ -1,1 +1,37 @@
-1
+<div class="dashboard mt-4">
+    <h3>Dashboard</h3>
+    <div class="d-flex justify-content-between gap-3">
+        <div class="card w-100" *ngFor="let i of [1,2,3,4]">
+            <div class="card-content">
+                <h5 class="mb-2">{{1}}</h5>
+                <small>test msg</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12 col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Next appointment</h5>
+
+                    <h6>
+                        Dr. Sana Khan
+                    </h6>
+                    <small>General Medicine</small>
+
+                    <p>2026-12-04 at 09:00</p>
+                    <p>fsdfsf</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <button class="btn">Book appointment</button>
+                    <button class="btn">Browse Doctors</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
