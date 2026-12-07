@@ -1,0 +1,16 @@
+
+.side_bar {
+    background-color: var(--secondary-color);
+    height: 100vh;
+    color: white;
+}
+
+ul li {
+    list-style: none;
+    padding-top: 20px;
+    cursor: pointer;
+}
+
+.active {
+    background-color: rgb(255, 255, 255, .2);
+}
