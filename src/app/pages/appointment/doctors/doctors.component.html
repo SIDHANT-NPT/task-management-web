@@ -1,1 +1,117 @@
-<p>doctors works!</p>
+<div class="doctor mt-4">
+    <ng-container *ngIf="!isDoctorFormDisplayed; else doctorsForm">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h3>Our doctors</h3>
+            <div>
+                <button class="btn btn-cyan" (click)="isDoctorFormDisplayed = true">Add New Doctor</button>
+            </div>
+        </div>
+        <div class="card">
+            <table class="table table-responsive">
+                <thead>
+                    <tr>
+                        <th>Doctor</th>
+                        <th>Specialty</th>
+                        <th>Experience</th>
+                        <th>Fee</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>
+                            <button class="btn btn-cyan">Book</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </ng-container>
+
+    <ng-template #doctorsForm>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h3>Docktor Form</h3>
+            <div>
+                <button type="button" class="btn btn-cyan add-btn" (click)="addNewDoctor()">Add New Doctor</button>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <form [formGroup]="form">
+                    <div class="row">
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <label for="doctor_name">Doctor Name <sup class="text-danger">*</sup></label>
+                                <input 
+                                   type="text" 
+                                   formControlName="doctor_name"
+                                   class="form-control"
+                                    placeholder="Enter Doctor Name"
+                                 >
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <label for="doctor_name">Mobile Number <sup class="text-danger">*</sup></label>
+                                <input 
+                                    type="text" 
+                                    formControlName="mobile_number"
+                                    class="form-control"
+                                    maxlength="10"
+                                    placeholder="Enter Mobile Number"
+                                 >
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <label for="doctor_name">Specialty <sup class="text-danger">*</sup></label>
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    formControlName="specialty"
+                                    placeholder="Enter Specialty"
+                                    >
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <label for="doctor_name">Experience <sup class="text-danger">*</sup></label>
+                                <input 
+                                    type="text"
+                                    min="1" 
+                                    max="30" 
+                                    class="form-control" 
+                                    formControlName="experience"
+                                    placeholder="Enter Experience"
+                                    >
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <label for="fees">Fee <sup class="text-danger">*</sup></label>
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    formControlName="fee"
+                                    placeholder="Enter Fee"
+                                    >
+                            </div>
+                          </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <button type="button" class="btn btn-light" (click)="isDoctorFormDisplayed = false" >Back</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </ng-template>
+</div>

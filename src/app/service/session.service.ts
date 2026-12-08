@@ -36,7 +36,7 @@ export class SessionService {
       }));
     }
 
-      add<T>(body: T, url: string): Observable<any> {
+    public add<T>(body: T, url: string): Observable<any> {
       return this.http.post(`${environment.api}/${url}`, body, {
         headers: {
             "Content-type": "application/json"

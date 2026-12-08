@@ -33,8 +33,6 @@ import { AppointmentModule } from './pages/appointment/appointment.module';
     HttpClientModule,
 
   ],
- 
-
   providers: [
     provideClientHydration(withEventReplay())
   ],
