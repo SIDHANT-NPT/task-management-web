@@ -7,28 +7,34 @@
             </div>
         </div>
         <div class="card">
-            <table class="table table-responsive">
-                <thead>
-                    <tr>
-                        <th>Doctor</th>
-                        <th>Specialty</th>
-                        <th>Experience</th>
-                        <th>Fee</th>
-                        <th></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td>
-                            <button class="btn btn-cyan">Book</button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+            @if(doctorsList.length > 0) {
+                <table class="table table-responsive">
+                    <thead>
+                        <tr>
+                            <th>Doctor</th>
+                            <th>Specialty</th>
+                            <th>Experience</th>
+                            <th>Fee</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let data of doctorsList">
+                            <td class="fw-bold">Dr. {{data.doctor_name | titlecase}}</td>
+                            <td>{{data.specialty}}</td>
+                            <td>{{data.experience}} yrs</td>
+                            <td>{{data.fee}}</td>
+                            <td>
+                                <button class="btn btn-cyan book-btn" routerLink="/helthcare/book">Book</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            } @else {
+                <p class="alert alert-secondary">
+                    No records found
+                </p>
+            }
         </div>
     </ng-container>
 
@@ -55,6 +61,19 @@
                             </div>
                         </div>
 
+                          <div class="col-12 col-md-6">
+                            <div class="form-group">
+                                <label for="doctor_name">Email Id <sup class="text-danger">*</sup></label>
+                                <input 
+                                    type="text" 
+                                    formControlName="email_id"
+                                    class="form-control"
+                                    maxlength="50"
+                                    placeholder="Enter Email Id"
+                                 >
+                            </div>
+                        </div>
+                        
                         <div class="col-12 col-md-6">
                             <div class="form-group">
                                 <label for="doctor_name">Mobile Number <sup class="text-danger">*</sup></label>
@@ -107,7 +126,7 @@
                           </div>
                     </div>
 
-                    <div class="col-12 col-md-6">
+                    <div class="col-12 text-end">
                         <button type="button" class="btn btn-light" (click)="isDoctorFormDisplayed = false" >Back</button>
                     </div>
                 </form>

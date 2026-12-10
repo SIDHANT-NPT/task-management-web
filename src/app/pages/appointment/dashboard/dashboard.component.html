@@ -11,25 +11,30 @@
 
     <div class="row mt-4">
         <div class="col-12 col-md-8">
-            <div class="card">
+            <div class="card appointment-card">
                 <div class="card-body">
                     <h5>Next appointment</h5>
-
-                    <h6>
-                        Dr. Sana Khan
-                    </h6>
-                    <small>General Medicine</small>
-
-                    <p>2026-12-04 at 09:00</p>
-                    <p>fsdfsf</p>
+                    <div class="my-2">
+                        <h6 class="fw-bold mb-0">
+                            Dr. Sana Khan
+                        </h6>
+                        <small>General Medicine</small>
+                    </div>
+                    
+                    <div>
+                        <p class="mb-0">2026-12-04 at 09:00</p>
+                        <p>fsdfsf</p>
+                    </div>
                 </div>
             </div>
         </div>
+
         <div class="col-12 col-md-4">
-            <div class="card">
+            <div class="card appointment-card">
                 <div class="card-body">
-                    <button class="btn btn-cyan w-100">Book appointment</button>
-                    <button class="btn btn-light mt-2 w-100" routerLink="doctor">Browse Doctors</button>
+                     <h5>Quick actions</h5>
+                    <button class="btn btn-cyan w-100 my-2" routerLink="book">Book appointment</button>
+                    <button class="btn btn-light w-100" routerLink="doctor">Browse Doctors</button>
                 </div>
             </div>
         </div>

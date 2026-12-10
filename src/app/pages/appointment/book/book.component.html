@@ -1,1 +1,44 @@
-<p>book works!</p>
+<div class="book mt-4">
+    <h3>Book an appointment</h3>
+
+    <div class="btn__tabs mb-3">
+        <button class="btn " [ngClass]="{'btn-cyan': selectedBtnTab === 1}">1. Doctor</button>
+        <button class="btn mx-3" [ngClass]="{'btn-cyan': selectedBtnTab === 2}">2. Date and time</button>
+        <button class="btn" [ngClass]="{'btn-cyan': selectedBtnTab === 3}">3. Confirm</button>
+    </div>
+    <div class="card">
+        <div class="card-body" *ngIf="selectedBtnTab ===  1">
+            <h4>Choose a doctor</h4>
+
+            <div class="row">
+                <div class="col-12 col-md-3"  *ngFor="let doctorInfo of doctorsList;">
+                    <div class="card doctor-info-card" 
+                        [ngClass]="{'active': selectedDoctorId === doctorInfo._id}"
+                       (click)="onDoctorSelect(doctorInfo)">
+                        <div class="card-body">
+                            <h4 class="fw-bold">Dr. {{doctorInfo.doctor_name | titlecase}}</h4>
+                            <div class="d-flex align-items-center gap-2">
+                                <small>{{doctorInfo.specialty}} </small> 
+                                <small>-</small>
+                                <small>{{doctorInfo.fee | currency: 'INR' :'symbol' }}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body" *ngIf="selectedBtnTab ===  2">
+            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Iure laborum sint a distinctio eaque earum harum aut, aspernatur illum tempore sequi soluta culpa ipsam totam maxime voluptatibus! Facere, iure quam?
+        </div>
+
+        <div class="card-body" *ngIf="selectedBtnTab ===  3">
+            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Iure laborum sint a distinctio eaque 
+        </div>
+
+          <div class="col-12 d-flex justify-content-between mt-3">
+              <button class="btn btn-light" [disabled]="selectedBtnTab === 1" (click)="selectedBtnTab = selectedBtnTab - 1">Back</button>
+              <button class="btn btn-cyan" (click)="next()">Next</button>
+          </div>
+    </div>
+</div>

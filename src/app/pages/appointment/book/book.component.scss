@@ -1,0 +1,20 @@
+
+
+
+.btn__tabs {
+    button {
+    padding: 3px 10px 3px 10px;
+    font-size: 12px;
+    border-radius: 40px;
+    border-color: var(--border-color);
+    }
+}
+
+
+.doctor-info-card {
+    padding: 1px !important;
+
+    &.active {
+        border: 3px solid #0e7490;
+    }
+}

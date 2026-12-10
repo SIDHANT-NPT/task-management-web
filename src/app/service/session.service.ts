@@ -44,7 +44,7 @@ export class SessionService {
       });
     }
 
-    list<T>(body: T | null, url: string): Observable<any> {
+    public  list<T>(body: T | null, url: string): Observable<any> {
       return this.http.post(`${environment.api}/${url}`, body, {
         headers: {
             "Content-type": "application/json"
