@@ -42,7 +42,11 @@ export class BookComponent implements OnInit{
 
   next(): void {
     if(this.selectedDoctor) {
-       this.selectedBtnTab +=1;
+      (this.selectedBtnTab > 3 || this.selectedBtnTab === 3 )? this.selectedBtnTab = 3 : this.selectedBtnTab += 1;
+
+    
+      
+      
     }
   }
 }
